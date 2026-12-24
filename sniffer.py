@@ -1,6 +1,5 @@
 #!/usr/bin/env python3
-"""
-CodeAlpha Cyber Security Internship - Task 1: Basic Network Sniffer
+""" Basic Network Sniffer
 
 Captures live packets with scapy and prints source/destination IPs,
 protocol, ports, TCP flags and a payload preview. Optionally saves the
@@ -20,6 +19,7 @@ from scapy.all import (
     ARP, DNS, ICMP, IP, IPv6, TCP, UDP, Ether, Raw,
     sniff, wrpcap,
 )
+from scapy.error import Scapy_Exception
 
 stats = Counter()
 captured = []
@@ -124,6 +124,8 @@ def main():
               prn=handle, count=args.count, store=False)
     except PermissionError:
         sys.exit("Permission denied: run as root (Linux/macOS: sudo) or as Administrator (Windows).")
+    except Scapy_Exception as e:
+        sys.exit(f"Could not start the capture: {e}\nCheck your filter syntax, e.g. 'tcp port 80' or 'icmp'.")
     except KeyboardInterrupt:
         pass
 
